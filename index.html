@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ilse Marlow — Photographs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=7" />
+</head>
+<body class="mode-canvas">
+  <!-- Fixed Editorial Header -->
+  <header class="site-header">
+    <a href="#top" class="brand-wordmark" id="brand-home" aria-label="Ilse Marlow — Home">
+      Ilse Marlow
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+      <a href="#info" class="nav-link" data-nav="info">Info</a>
+      <button
+        type="button"
+        class="nav-link nav-button"
+        id="contact-trigger"
+        aria-haspopup="dialog"
+        aria-controls="contact-dialog"
+      >
+        Contact
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Gallery Viewport -->
+  <main id="main-content">
+    <!-- Canvas View (Default) -->
+    <section
+      id="canvas-view"
+      class="canvas-viewport"
+      role="region"
+      aria-label="Projects. Drag, scroll or use the arrow keys to explore."
+      tabindex="0"
+    >
+      <div id="canvas-stage" class="canvas-stage">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- List View (2-Column Editorial Grid) -->
+    <section
+      id="list-view"
+      class="list-viewport"
+      aria-label="Projects List"
+      hidden
+    >
+      <div id="list-grid" class="list-grid">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Persistent Bottom-Left Controls -->
+  <div class="bottom-controls">
+    <span class="drag-hint" id="drag-hint">Drag to explore</span>
+    <div class="view-toggle" role="group" aria-label="View mode">
+      <button
+        type="button"
+        class="toggle-pill is-active"
+        id="btn-canvas"
+        aria-pressed="true"
+      >
+        Canvas
+      </button>
+      <button
+        type="button"
+        class="toggle-pill"
+        id="btn-list"
+        aria-pressed="false"
+      >
+        List
+      </button>
+    </div>
+  </div>
+
+  <!-- Contact Dialog -->
+  <dialog id="contact-dialog" class="editorial-dialog" aria-labelledby="contact-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="contact-title" class="dialog-title">Contact</h2>
+        <button type="button" class="dialog-close" id="contact-close" aria-label="Close contact dialog">
+          Close
+        </button>
+      </div>
+      <div class="dialog-body">
+        <p class="dialog-lead">
+          For editorial commissions, print inquiries, and exhibition requests.
+        </p>
+        <dl class="contact-list">
+          <div class="contact-row">
+            <dt>Studio</dt>
+            <dd><a href="mailto:studio@ilsemarlow.com">studio@ilsemarlow.com</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt>Representation</dt>
+            <dd>atelier@northlight-agency.com</dd>
+          </div>
+          <div class="contact-row">
+            <dt>Location</dt>
+            <dd>Amsterdam / Lisbon</dd>
+          </div>
+          <div class="contact-row">
+            <dt>Instagram</dt>
+            <dd><a href="#instagram" onclick="return false;">@ilsemarlow</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Info Dialog -->
+  <dialog id="info-dialog" class="editorial-dialog" aria-labelledby="info-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="info-title" class="dialog-title">Info</h2>
+        <button type="button" class="dialog-close" id="info-close" aria-label="Close info dialog">
+          Close
+        </button>
+      </div>
+      <div class="dialog-body">
+        <p class="dialog-lead">
+          Ilse Marlow (b. 1991) is a Dutch-Portuguese photographer working primarily with medium-format film. Her practice explores quiet thresholds between landscape, architecture, and human presence.
+        </p>
+        <p class="dialog-text">
+          Selected exhibitions include Foam Fotografiemuseum Amsterdam, Gulbenkian Foundation Lisbon, and C/O Berlin.
+        </p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Project Detail Lightbox -->
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-dialog-title">
+    <div class="project-dialog-inner">
+      <div class="project-dialog-header">
+        <div class="project-dialog-meta">
+          <span id="project-dialog-title" class="project-title"></span>
+          <span id="project-dialog-index" class="project-index"></span>
+        </div>
+        <button type="button" class="dialog-close" id="project-close" aria-label="Close photograph">
+          Close
+        </button>
+      </div>
+      <figure class="project-dialog-figure">
+        <img id="project-dialog-img" src="" alt="" />
+        <figcaption id="project-dialog-caption" class="project-caption"></figcaption>
+      </figure>
+    </div>
+  </dialog>
+
+  <!-- Optical Magnifying Loupe -->
+  <div id="loupe" class="loupe" aria-hidden="true">
+    <img id="loupe-img" src="" alt="" />
+  </div>
+
+  <script src="app.js?v=7"></script>
+</body>
+</html>
