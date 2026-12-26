@@ -7,9 +7,9 @@ const PROJECTS = [
     series: "Figures",
     index: "01",
     aspect: "4 / 5",
-    width: 270,
-    x: 180,
-    y: 140,
+    width: 350,
+    x: 60,
+    y: 80,
     src: "images/extra_01.jpg",
     caption: "Figures, 01"
   },
@@ -17,9 +17,9 @@ const PROJECTS = [
     series: "Still Water",
     index: "01",
     aspect: "4 / 5",
-    width: 270,
-    x: 560,
-    y: 120,
+    width: 350,
+    x: 450,
+    y: 70,
     src: "images/home_09.jpg",
     caption: "Still Water, 01"
   },
@@ -27,9 +27,9 @@ const PROJECTS = [
     series: "City",
     index: "01",
     aspect: "3 / 2",
-    width: 340,
-    x: 960,
-    y: 160,
+    width: 440,
+    x: 840,
+    y: 90,
     src: "images/home_10.jpg",
     caption: "City, 01"
   },
@@ -37,9 +37,9 @@ const PROJECTS = [
     series: "Alentejo",
     index: "01",
     aspect: "4 / 5",
-    width: 260,
-    x: 1420,
-    y: 130,
+    width: 340,
+    x: 1320,
+    y: 75,
     src: "images/home_11.jpg",
     caption: "Alentejo, 01"
   },
@@ -47,9 +47,9 @@ const PROJECTS = [
     series: "Figures",
     index: "02",
     aspect: "4 / 5",
-    width: 270,
-    x: 240,
-    y: 580,
+    width: 350,
+    x: 90,
+    y: 560,
     src: "images/home_12.jpg",
     caption: "Figures, 02"
   },
@@ -57,8 +57,8 @@ const PROJECTS = [
     series: "Still Water",
     index: "02",
     aspect: "3 / 2",
-    width: 340,
-    x: 640,
+    width: 440,
+    x: 480,
     y: 540,
     src: "images/home_13.jpg",
     caption: "Still Water, 02"
@@ -67,9 +67,9 @@ const PROJECTS = [
     series: "Figures",
     index: "03",
     aspect: "4 / 5",
-    width: 260,
-    x: 1100,
-    y: 580,
+    width: 340,
+    x: 960,
+    y: 440,
     src: "images/home_14.jpg",
     caption: "Figures, 03"
   },
@@ -77,8 +77,8 @@ const PROJECTS = [
     series: "Alentejo",
     index: "02",
     aspect: "4 / 5",
-    width: 270,
-    x: 1480,
+    width: 350,
+    x: 1340,
     y: 540,
     src: "images/home_15.jpg",
     caption: "Alentejo, 02"
@@ -87,9 +87,9 @@ const PROJECTS = [
     series: "Still Water",
     index: "03",
     aspect: "4 / 5",
-    width: 270,
-    x: 200,
-    y: 1020,
+    width: 350,
+    x: 70,
+    y: 1040,
     src: "images/home_16.jpg",
     caption: "Still Water, 03"
   },
@@ -97,9 +97,9 @@ const PROJECTS = [
     series: "Figures",
     index: "04",
     aspect: "3 / 2",
-    width: 330,
-    x: 600,
-    y: 980,
+    width: 430,
+    x: 460,
+    y: 900,
     src: "images/home_17.jpg",
     caption: "Figures, 04"
   },
@@ -107,9 +107,9 @@ const PROJECTS = [
     series: "Alentejo",
     index: "03",
     aspect: "4 / 5",
-    width: 270,
-    x: 1060,
-    y: 1040,
+    width: 350,
+    x: 930,
+    y: 920,
     src: "images/home_18.jpg",
     caption: "Alentejo, 03"
   },
@@ -117,9 +117,9 @@ const PROJECTS = [
     series: "Still Water",
     index: "04",
     aspect: "4 / 5",
-    width: 270,
-    x: 1450,
-    y: 1000,
+    width: 350,
+    x: 1320,
+    y: 1020,
     src: "images/home_19.jpg",
     caption: "Still Water, 04"
   },
@@ -127,9 +127,9 @@ const PROJECTS = [
     series: "City",
     index: "02",
     aspect: "3 / 2",
-    width: 340,
-    x: 1850,
-    y: 150,
+    width: 440,
+    x: 1710,
+    y: 80,
     src: "images/extra_02.jpg",
     caption: "City, 02"
   },
@@ -137,9 +137,9 @@ const PROJECTS = [
     series: "Figures",
     index: "05",
     aspect: "4 / 5",
-    width: 270,
-    x: 1860,
-    y: 560,
+    width: 350,
+    x: 1730,
+    y: 440,
     src: "images/extra_03.jpg",
     caption: "Figures, 05"
   },
@@ -147,9 +147,9 @@ const PROJECTS = [
     series: "Alentejo",
     index: "04",
     aspect: "3 / 2",
-    width: 330,
-    x: 1840,
-    y: 1020,
+    width: 430,
+    x: 1710,
+    y: 920,
     src: "images/extra_04.jpg",
     caption: "Alentejo, 04"
   },
@@ -157,9 +157,9 @@ const PROJECTS = [
     series: "Still Water",
     index: "05",
     aspect: "4 / 5",
-    width: 270,
-    x: 360,
-    y: 1380,
+    width: 350,
+    x: 480,
+    y: 1260,
     src: "images/extra_05.jpg",
     caption: "Still Water, 05"
   },
@@ -167,9 +167,9 @@ const PROJECTS = [
     series: "Figures",
     index: "06",
     aspect: "4 / 5",
-    width: 270,
-    x: 860,
-    y: 1360,
+    width: 350,
+    x: 900,
+    y: 1390,
     src: "images/extra_06.jpg",
     caption: "Figures, 06"
   }
@@ -204,11 +204,12 @@ const LOUPE_SIZE = 160;
 const LOUPE_ZOOM = 1.65;
 let isHoveringPhoto = false;
 
-// Canvas Panning State with Inertia
-const STAGE_WIDTH = 2200;
-const STAGE_HEIGHT = 1600;
-let panX = -80;
-let panY = -40;
+// Canvas Panning State with Seamless Per-Card Infinite Wrap & Inertia
+const STAGE_WIDTH = 2250;
+let STAGE_HEIGHT = 2200;
+let panX = 0;
+let panY = 0;
+const canvasCards = [];
 let velocityX = 0;
 let velocityY = 0;
 let lastPointerX = 0;
@@ -241,16 +242,19 @@ function runInertia() {
   inertiaFrame = requestAnimationFrame(runInertia);
 }
 
-function clampPan() {
-  const minX = Math.min(0, window.innerWidth - STAGE_WIDTH);
-  const minY = Math.min(0, window.innerHeight - STAGE_HEIGHT);
-  panX = Math.max(minX, Math.min(0, panX));
-  panY = Math.max(minY, Math.min(0, panY));
+function wrapCard(val, size, pad) {
+  return ((((val + pad) % size) + size) % size) - pad;
 }
 
+const colTotalHeights = [1800, 1800, 1800, 1800, 1800];
+
 function applyPan() {
-  clampPan();
-  canvasStage.style.transform = `translate3d(${panX}px, ${panY}px, 0)`;
+  canvasCards.forEach(({ el, x, y, col }) => {
+    const wx = wrapCard(x + panX, STAGE_WIDTH, 440);
+    const colH = colTotalHeights[col] || STAGE_HEIGHT;
+    const wy = wrapCard(y + panY, colH, 560);
+    el.style.transform = `translate3d(${wx}px, ${wy}px, 0)`;
+  });
 }
 
 function createPhotoCard(item, isCanvas) {
@@ -260,14 +264,14 @@ function createPhotoCard(item, isCanvas) {
   button.setAttribute("aria-label", `${item.series} ${item.index}`);
 
   if (isCanvas) {
-    button.style.left = `${item.x}px`;
-    button.style.top = `${item.y}px`;
+    button.style.left = "0px";
+    button.style.top = "0px";
     button.style.width = `${item.width}px`;
+    canvasCards.push({ el: button, x: item.x, y: item.y, col: item.col || 0 });
   }
 
   const frame = document.createElement("div");
   frame.className = "photo-frame";
-  frame.style.aspectRatio = item.aspect;
 
   const img = document.createElement("img");
   img.src = item.src;
@@ -335,17 +339,56 @@ function createPhotoCard(item, isCanvas) {
   return button;
 }
 
+function layoutCanvasColumns() {
+  const colOffsets = [20, 60, 10, 50, 30];
+  const colHeights = [...colOffsets];
+  const colCount = 5;
+  const colWidth = 450;
+  const rowGap = 36;
+
+  canvasCards.forEach((card, idx) => {
+    const col = idx % colCount;
+    card.col = col;
+    card.x = 20 + col * colWidth;
+    card.y = colHeights[col];
+    const h = card.el.offsetHeight || 520;
+    colHeights[col] += h + rowGap;
+  });
+
+  colHeights.forEach((h, i) => {
+    colTotalHeights[i] = Math.max(h, 900);
+  });
+  STAGE_HEIGHT = Math.max(...colHeights, 1400);
+  applyPan();
+}
+
 function renderGalleries() {
   const canvasFrag = document.createDocumentFragment();
   const listFrag = document.createDocumentFragment();
 
-  PROJECTS.forEach((item) => {
-    canvasFrag.appendChild(createPhotoCard(item, true));
+  PROJECTS.forEach((item, idx) => {
+    const cardItem = {
+      ...item,
+      x: 20 + (idx % 5) * 450,
+      y: 20 + Math.floor(idx / 5) * 560,
+      width: 420
+    };
+    canvasFrag.appendChild(createPhotoCard(cardItem, true));
     listFrag.appendChild(createPhotoCard(item, false));
   });
 
   canvasStage.appendChild(canvasFrag);
   listGrid.appendChild(listFrag);
+
+  // Reflow columns once images load so tall portraits never overlap and landscape cards have tight vertical gaps
+  canvasStage.querySelectorAll("img").forEach((img) => {
+    if (img.complete) {
+      layoutCanvasColumns();
+    } else {
+      img.addEventListener("load", layoutCanvasColumns, { once: true });
+    }
+  });
+  layoutCanvasColumns();
 
   requestAnimationFrame(() => {
     document.querySelectorAll(".photo-card").forEach((card) => {
@@ -390,10 +433,7 @@ document.querySelector('[data-nav="projects"]').addEventListener("click", (e) =>
   setViewMode("list");
 });
 
-document.querySelector('[data-nav="info"]').addEventListener("click", (e) => {
-  e.preventDefault();
-  infoDialog.showModal();
-});
+// Info link navigates directly to info.html
 
 // Pointer Dragging on Canvas
 canvasViewport.addEventListener("pointerdown", (e) => {

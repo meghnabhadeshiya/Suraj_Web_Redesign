@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Info — Lalit Landge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=12" />
+  <style>
+    html,
+    body.page-info {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    .info-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100vw;
+      height: 100dvh;
+    }
+
+    /* Left: Vertical Auto-Scrolling Filmstrip */
+    .info-left {
+      position: relative;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #1A1918;
+    }
+
+    .filmstrip-track {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+      animation: filmstripScroll 48s linear infinite;
+    }
+
+    .info-left:hover .filmstrip-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes filmstripScroll {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(0, -50%, 0);
+      }
+    }
+
+    .filmstrip-item {
+      width: 100%;
+      height: 100dvh;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .filmstrip-item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .back-canvas {
+      position: absolute;
+      top: var(--space-6);
+      left: var(--space-6);
+      z-index: 10;
+      font-size: 13px;
+      color: #FFFFFF;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+      transition: opacity var(--duration-fast) var(--ease-out);
+    }
+
+    .back-canvas:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    .filmstrip-counter {
+      position: absolute;
+      bottom: var(--space-6);
+      left: var(--space-6);
+      z-index: 10;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Right: Sliced Portrait + Bio + Get in Touch */
+    .info-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--space-8) var(--space-12);
+      height: 100dvh;
+      overflow-y: auto;
+      background-color: var(--bg-canvas);
+    }
+
+    /* Fluted / Sliced Portrait */
+    .sliced-portrait {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 6px;
+      width: 100%;
+      height: 36dvh;
+      min-height: 220px;
+      align-items: center;
+    }
+
+    .slice {
+      width: 100%;
+      background-image: url("images/home_12.jpg");
+      background-repeat: no-repeat;
+      background-size: 1100% 100%;
+      transition: height 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sliced-portrait:hover .slice {
+      height: 100% !important;
+    }
+
+    /* Staggered heights matching the lighttable/info aesthetic */
+    .slice:nth-child(1)  { height: 74%; background-position: 0% center; }
+    .slice:nth-child(2)  { height: 86%; background-position: 10% center; }
+    .slice:nth-child(3)  { height: 96%; background-position: 20% center; }
+    .slice:nth-child(4)  { height: 82%; background-position: 30% center; }
+    .slice:nth-child(5)  { height: 100%; background-position: 40% center; }
+    .slice:nth-child(6)  { height: 90%; background-position: 50% center; }
+    .slice:nth-child(7)  { height: 100%; background-position: 60% center; }
+    .slice:nth-child(8)  { height: 84%; background-position: 70% center; }
+    .slice:nth-child(9)  { height: 94%; background-position: 80% center; }
+    .slice:nth-child(10) { height: 80%; background-position: 90% center; }
+    .slice:nth-child(11) { height: 70%; background-position: 100% center; }
+
+    .info-details {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      margin-top: var(--space-6);
+    }
+
+    .info-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 28px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .info-summary {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      max-width: 48ch;
+    }
+
+    .info-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4) var(--space-6);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .meta-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .meta-value {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .meta-value a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    .get-in-touch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 18px;
+      margin-top: var(--space-6);
+      background-color: #111111;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 400;
+      transition: opacity var(--duration-fast) var(--ease-out);
+    }
+
+    .get-in-touch:hover {
+      opacity: 0.86;
+    }
+
+    @media (max-width: 900px) {
+      html,
+      body.page-info {
+        height: auto;
+        overflow-y: auto;
+      }
+
+      .info-split {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .info-left {
+        height: 55dvh;
+      }
+
+      .info-right {
+        height: auto;
+        padding: var(--space-6) var(--space-5);
+      }
+    }
+  </style>
+</head>
+<body class="page-info">
+  <div class="info-split">
+    <!-- Left: Continuous Vertical Filmstrip -->
+    <div class="info-left">
+      <a href="index.html" class="back-canvas">← Canvas</a>
+      <div class="filmstrip-track" id="filmstrip-track">
+        <!-- Populated by script -->
+      </div>
+      <div class="filmstrip-counter" id="filmstrip-counter">01 / 12</div>
+    </div>
+
+    <!-- Right: Sliced Portrait + Bio + Get in Touch -->
+    <div class="info-right">
+      <div class="sliced-portrait" aria-label="Portrait">
+        <div class="slice"></div>
+        <div class="slice"></div>
+        <div class="slice"></div>
+        <div class="slice"></div>
+        <div class="slice"></div>
+        <div class="slice"></div>
+        <div class="slice"></div>
+        <div class="slice"></div>
+        <div class="slice"></div>
+        <div class="slice"></div>
+        <div class="slice"></div>
+      </div>
+
+      <div class="info-details">
+        <h1 class="info-name">Lalit Landge</h1>
+        <p class="info-summary">
+          Advertising photographer with 10 years of experience. An alumnus of J J School of Applied Arts, capturing fragile moments in life and colour.
+        </p>
+
+        <div class="info-meta-grid">
+          <div class="meta-block">
+            <span class="meta-label">Based in</span>
+            <span class="meta-value">Mumbai, India</span>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">Available</span>
+            <span class="meta-value">Commissions for 2026</span>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">Contact</span>
+            <span class="meta-value"><a href="tel:+919769900114">+91 97699 00114</a></span>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">Elsewhere</span>
+            <span class="meta-value"><a href="https://lalitlandge.com/" target="_blank" rel="noopener">lalitlandge.com</a></span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="get-in-touch" id="open-contact">
+        <span>Get in Touch</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Contact Dialog -->
+  <dialog id="contact-dialog" class="editorial-dialog" aria-labelledby="contact-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="contact-title" class="dialog-title">Contact Me</h2>
+        <button type="button" class="dialog-close" id="contact-close" aria-label="Close contact dialog">
+          Close
+        </button>
+      </div>
+      <div class="dialog-body">
+        <p class="dialog-lead">
+          If you have any feedback or want to contact me for collaboration, feel free to email or give a call at <a href="tel:+919769900114" class="inline-link">+91 97699 00114</a>.
+        </p>
+        <form class="contact-form" onsubmit="event.preventDefault(); this.reset(); alert('Thank you! Your message has been sent.');">
+          <div class="form-row">
+            <label for="contact-name">Name *</label>
+            <input id="contact-name" type="text" required placeholder="First Last" />
+          </div>
+          <div class="form-row">
+            <label for="contact-email">Email *</label>
+            <input id="contact-email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-row">
+            <label for="contact-phone">Phone No. *</label>
+            <input id="contact-phone" type="tel" required placeholder="+91 97699 00114" />
+          </div>
+          <div class="form-row">
+            <label for="contact-req">Requirements *</label>
+            <textarea id="contact-req" rows="3" required placeholder="Tell me about your project..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Submit</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const FILMSTRIP_IMAGES = [
+      "images/home_09.jpg",
+      "images/home_10.jpg",
+      "images/home_11.jpg",
+      "images/home_12.jpg",
+      "images/home_13.jpg",
+      "images/home_14.jpg",
+      "images/home_15.jpg",
+      "images/home_16.jpg",
+      "images/home_17.jpg",
+      "images/home_18.jpg",
+      "images/home_19.jpg",
+      "images/extra_01.jpg"
+    ];
+
+    const track = document.getElementById("filmstrip-track");
+    const counter = document.getElementById("filmstrip-counter");
+
+    // Duplicate list for seamless infinite vertical loop
+    [...FILMSTRIP_IMAGES, ...FILMSTRIP_IMAGES].forEach((src, i) => {
+      const div = document.createElement("div");
+      div.className = "filmstrip-item";
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `Portfolio ${i + 1}`;
+      div.appendChild(img);
+      track.appendChild(div);
+    });
+
+    // Update counter smoothly based on time
+    let idx = 0;
+    setInterval(() => {
+      idx = (idx + 1) % FILMSTRIP_IMAGES.length;
+      counter.textContent = `${String(idx + 1).padStart(2, "0")} / ${FILMSTRIP_IMAGES.length}`;
+    }, 4000);
+
+    const contactDialog = document.getElementById("contact-dialog");
+    document.getElementById("open-contact").addEventListener("click", () => contactDialog.showModal());
+    document.getElementById("contact-close").addEventListener("click", () => contactDialog.close());
+    contactDialog.addEventListener("click", (e) => {
+      if (e.target === contactDialog) contactDialog.close();
+    });
+  </script>
+</body>
+</html>

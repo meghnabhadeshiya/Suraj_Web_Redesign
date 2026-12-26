@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body class="mode-canvas">
   <!-- Fixed Editorial Header -->
@@ -20,7 +20,7 @@
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
-      <a href="#info" class="nav-link" data-nav="info">Info</a>
+      <a href="info.html" class="nav-link" data-nav="info">Info</a>
       <button
         type="button"
         class="nav-link nav-button"
@@ -88,52 +88,59 @@
   <dialog id="contact-dialog" class="editorial-dialog" aria-labelledby="contact-title">
     <div class="dialog-inner">
       <div class="dialog-header">
-        <h2 id="contact-title" class="dialog-title">Contact</h2>
+        <h2 id="contact-title" class="dialog-title">Contact Me</h2>
         <button type="button" class="dialog-close" id="contact-close" aria-label="Close contact dialog">
           Close
         </button>
       </div>
       <div class="dialog-body">
         <p class="dialog-lead">
-          For editorial commissions, print inquiries, and exhibition requests.
+          If you have any feedback or want to contact me for collaboration, feel free to email or give a call at <a href="tel:+919769900114" class="inline-link">+91 97699 00114</a>.
         </p>
-        <dl class="contact-list">
-          <div class="contact-row">
-            <dt>Studio</dt>
-            <dd><a href="mailto:studio@ilsemarlow.com">studio@ilsemarlow.com</a></dd>
+        <form class="contact-form" onsubmit="event.preventDefault(); this.reset(); alert('Thank you! Your message has been sent.');">
+          <div class="form-row">
+            <label for="contact-name">Name *</label>
+            <input id="contact-name" type="text" required placeholder="First Last" />
           </div>
-          <div class="contact-row">
-            <dt>Representation</dt>
-            <dd>atelier@northlight-agency.com</dd>
+          <div class="form-row">
+            <label for="contact-email">Email *</label>
+            <input id="contact-email" type="email" required placeholder="you@example.com" />
           </div>
-          <div class="contact-row">
-            <dt>Location</dt>
-            <dd>Amsterdam / Lisbon</dd>
+          <div class="form-row">
+            <label for="contact-phone">Phone No. *</label>
+            <input id="contact-phone" type="tel" required placeholder="+91 97699 00114" />
           </div>
-          <div class="contact-row">
-            <dt>Instagram</dt>
-            <dd><a href="#instagram" onclick="return false;">@ilsemarlow</a></dd>
+          <div class="form-row">
+            <label for="contact-req">Requirements *</label>
+            <textarea id="contact-req" rows="3" required placeholder="Tell me about your project..."></textarea>
           </div>
-        </dl>
+          <button type="submit" class="form-submit">Submit</button>
+        </form>
       </div>
     </div>
   </dialog>
 
-  <!-- Info Dialog -->
+  <!-- Info / About Me Dialog -->
   <dialog id="info-dialog" class="editorial-dialog" aria-labelledby="info-title">
     <div class="dialog-inner">
       <div class="dialog-header">
-        <h2 id="info-title" class="dialog-title">Info</h2>
+        <h2 id="info-title" class="dialog-title">About Me</h2>
         <button type="button" class="dialog-close" id="info-close" aria-label="Close info dialog">
           Close
         </button>
       </div>
       <div class="dialog-body">
+        <blockquote class="dialog-quote">
+          “The camera is an instrument that teaches people how to see without a camera” — Dorothea Lange
+        </blockquote>
         <p class="dialog-lead">
-          Ilse Marlow (b. 1991) is a Dutch-Portuguese photographer working primarily with medium-format film. Her practice explores quiet thresholds between landscape, architecture, and human presence.
+          Lalit is an advertising photographer with 10 years of experience that loves to explore the world, people and cultures. An alumnus of J J School of Applied Arts, he likes to capture the fragile moments in life and find beauty in things that are sometimes overlooked.
         </p>
         <p class="dialog-text">
-          Selected exhibitions include Foam Fotografiemuseum Amsterdam, Gulbenkian Foundation Lisbon, and C/O Berlin.
+          He mostly shoots in colour and prides himself on being able to bring out the light and colour of everyday objects. His work is featured across many platforms such as magazines, books, advertisements and more.
+        </p>
+        <p class="dialog-text">
+          His clientele includes Leo Burnett, Leo Burnett Bangalore, McCann, Future Group, Social Beat Bangalore, Famous Innovations, and brands such as McDonald’s, Men of Platinum, Firstcry, ARIA by Lara Dutta, Kingdom of White, TMT Steel, GSK, Quiklyz, Cleartax, and Majestic Pride Goa.
         </p>
       </div>
     </div>
@@ -163,6 +170,6 @@
     <img id="loupe-img" src="" alt="" />
   </div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
