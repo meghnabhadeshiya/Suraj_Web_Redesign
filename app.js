@@ -205,7 +205,7 @@ const LOUPE_ZOOM = 1.65;
 let isHoveringPhoto = false;
 
 // Canvas Panning State with Seamless Per-Card Infinite Wrap & Inertia
-const STAGE_WIDTH = 2250;
+let STAGE_WIDTH = 2250;
 let STAGE_HEIGHT = 2200;
 let panX = 0;
 let panY = 0;
@@ -340,18 +340,23 @@ function createPhotoCard(item, isCanvas) {
 }
 
 function layoutCanvasColumns() {
-  const colOffsets = [20, 60, 10, 50, 30];
+  const isMobile = window.innerWidth <= 768;
+  const colOffsets = isMobile ? [16, 48, 24] : [20, 60, 10, 50, 30];
   const colHeights = [...colOffsets];
-  const colCount = 5;
-  const colWidth = 450;
-  const rowGap = 36;
+  const colCount = isMobile ? 3 : 5;
+  const cardWidth = isMobile ? 240 : 420;
+  const colWidth = isMobile ? 264 : 450;
+  const rowGap = isMobile ? 24 : 36;
+
+  STAGE_WIDTH = colCount * colWidth;
 
   canvasCards.forEach((card, idx) => {
     const col = idx % colCount;
     card.col = col;
-    card.x = 20 + col * colWidth;
+    card.x = 16 + col * colWidth;
     card.y = colHeights[col];
-    const h = card.el.offsetHeight || 520;
+    card.el.style.width = `${cardWidth}px`;
+    const h = card.el.offsetHeight || (isMobile ? 320 : 520);
     colHeights[col] += h + rowGap;
   });
 
@@ -537,7 +542,7 @@ function openProjectDialog(item) {
   projectDialog.showModal();
 }
 
-window.addEventListener("resize", applyPan);
+window.addEventListener("resize", layoutCanvasColumns);
 
 // Initialize
 renderGalleries();

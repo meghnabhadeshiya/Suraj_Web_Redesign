@@ -571,23 +571,50 @@ dialog::backdrop {
 /* ==========================================================================
    Responsive & Reduced Motion
    ========================================================================== */
+@media (hover: none), (pointer: coarse) {
+  .loupe {
+    display: none !important;
+  }
+}
+
 @media (max-width: 768px) {
   .site-header {
-    padding: var(--space-4) var(--space-5);
+    padding: var(--space-4) var(--space-4);
+  }
+
+  .brand-wordmark {
+    font-size: 20px;
+  }
+
+  .site-nav {
+    gap: var(--space-4);
   }
 
   .bottom-controls {
-    left: var(--space-5);
-    bottom: var(--space-5);
+    left: var(--space-4);
+    bottom: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .drag-hint {
+    font-size: 12px;
   }
 
   .list-viewport {
-    padding: 80px var(--space-5) 104px;
+    padding: 72px var(--space-4) 96px;
   }
 
   .list-grid {
     grid-template-columns: 1fr;
-    row-gap: var(--space-8);
+    row-gap: var(--space-6);
+  }
+
+  .editorial-dialog {
+    width: 94vw;
+  }
+
+  .dialog-inner {
+    padding: var(--space-5);
   }
 }
 
