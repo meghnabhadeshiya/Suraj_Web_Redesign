@@ -74,13 +74,18 @@
 
     .back-canvas {
       position: absolute;
-      top: var(--space-6);
-      left: var(--space-6);
+      top: var(--space-5);
+      left: var(--space-5);
       z-index: 10;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: rgba(17, 17, 17, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       font-size: 13px;
+      font-weight: 500;
       color: #FFFFFF;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
-      transition: opacity var(--duration-fast) var(--ease-out);
+      transition: background-color var(--duration-fast) var(--ease-out);
     }
 
     .back-canvas:hover {
